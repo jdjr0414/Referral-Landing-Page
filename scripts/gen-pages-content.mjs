@@ -100,6 +100,14 @@ export const PAGES = [
       '<strong>New authorities</strong> that banks won’t fund yet but have creditworthy broker loads.',
       '<strong>Carriers hauling for slow-paying brokers</strong> who need predictable cash timing.'
     ])),
+    sec('What to Look for in a Freight Factor', 'Not all factors are equal—these terms separate a good facility from a costly one.', checks([
+      '<strong>Advance rate &amp; all-in fee</strong>—confirm the real percentage and total cost, not just the teaser rate you were quoted.',
+      '<strong>Recourse terms</strong>—how long you have to cover an unpaid load, and whether you can swap it for another invoice instead of repaying cash.',
+      '<strong>Contract length &amp; minimums</strong>—month-to-month flexibility vs. a long-term commitment, and any monthly volume minimum you’ll be charged against.',
+      '<strong>Fuel advances &amp; fuel-card program</strong>—cash released at pickup plus discounts at the pump can matter as much as the factor rate.',
+      '<strong>Broker credit checks</strong>—fast, free credit visibility before you accept a load prevents more losses than most coverage does.',
+      '<strong>Termination terms</strong>—the notice period and any early-exit fee if you need to leave.'
+    ]), true),
     sec('For Brokers & Referral Partners', null, prose(
       'Dispatchers, ELD/fuel-card reps, truck dealers, and accountants who serve carriers are constantly around owner-operators who need faster cash. With a signed <a href="/referral-agreement">referral agreement</a>, you can submit a carrier for a factoring facility and earn revenue share when it funds. <a href="/where-brokers-send-declined-deals">Send a deal</a> or learn about <a href="/alternative-equipment-financing">equipment financing</a> for the truck itself.'
     ), true)
@@ -225,6 +233,10 @@ export const PAGES = [
       '<strong>Growth spend</strong>—inventory, marketing, or hiring that should generate near-term revenue.',
       '<strong>Declined-by-bank owners</strong>—with good revenue but credit or time-in-business gaps.'
     ]), true),
+    sec('How Much Can a Small Business Get?', null, prose(
+      'Revenue-based financing amounts are sized to your revenue—commonly a fraction of monthly or annual sales—because repayment comes as a share of that revenue. A business doing $50,000 a month might see offers in the tens of thousands, while higher and more consistent revenue supports larger amounts. Since the funder is effectively betting on your future sales, the stability of your deposits matters more than any single credit factor, so a business with steady month-to-month revenue will usually see a stronger offer than one with the same annual total but wild swings.',
+      'The amount isn’t fixed forever, either. As you repay and demonstrate performance, renewal offers typically grow, and many businesses use RBF as a stepping stone—covering a growth push now, then graduating to lower-cost <a href="/what-is-working-capital-financing">working capital</a> or a bank line as their financials strengthen. Treating it as a bridge rather than a permanent fixture is what keeps the cost worthwhile.'
+    )),
     sec('For Brokers & Referral Partners', null, prose(
       'RBF is a strong fit for clients who need flexibility but shouldn’t take a high-cost advance. With a signed <a href="/referral-agreement">referral agreement</a>, you can submit a business for evaluation and the financing partner matches it to RBF or a better-priced option—you earn revenue share when it funds. <a href="/where-brokers-send-declined-deals">Send a deal</a> for review.'
     ))
@@ -281,6 +293,11 @@ export const PAGES = [
     )),
     sec('Which Should You Choose?', null, prose(
       'Choose factoring for speed, accessibility, and hands-off collections; choose A/R financing for lower cost, control, and confidentiality when your financials support it. Many businesses start with factoring and graduate to A/R financing as they grow. A referral partner can present both and let the best-matched option win, rather than forcing one structure.'
+    ), true),
+    sec('Common Misconceptions', null, prose(
+      '<strong>“Factoring means my business is in trouble.”</strong> Not true—healthy, growing companies factor precisely because growth ties up cash in receivables faster than profits replace it. Selling invoices to fund the next round of work is a growth tool, not a distress signal.',
+      '<strong>“A/R financing is always cheaper.”</strong> Usually, but not always. If your invoice volume is low or inconsistent, a facility’s minimums and reporting requirements can make factoring’s pay-per-invoice model the better economic fit.',
+      '<strong>“My customers will think less of me.”</strong> With confidential A/R financing, your customers never know financing is involved. And even with factoring, customers routinely pay factors in industries like <a href="/invoice-factoring-for-staffing-companies">staffing</a> and <a href="/invoice-factoring-for-trucking">trucking</a>, where it is completely standard practice. The real question isn’t which product is “better,” but which fits your size, your financials, and how hands-on you want to be with collections.'
     ), true),
     sec('For Brokers & Referral Partners', null, prose(
       'Knowing which structure fits a client is a genuine value-add—and a fundable referral. With a signed <a href="/referral-agreement">referral agreement</a>, submit the deal and the financing partner structures factoring or A/R financing as appropriate; you earn revenue share when it funds. <a href="/where-brokers-send-declined-deals">Send a deal</a> to start.'
