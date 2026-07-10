@@ -6,6 +6,12 @@ export const CANONICAL_HOST = "commercialfinancereferrals.com";
 // Exact-path 301s: weak/duplicate slug -> canonical page. Keys & values are path-only, no trailing slash.
 export const REDIRECTS = {
   "/wealth-advisor-referral-program": "/financial-advisor-referral-program",
+  "/bookkeeper-referral-program": "/vendor-referral-partner-program",
+  "/consultant-referral-program": "/vendor-referral-partner-program",
+  "/hr-consultant-referral-program": "/vendor-referral-partner-program",
+  "/it-consultant-referral-program": "/vendor-referral-partner-program",
+  "/payroll-company-referral-program": "/vendor-referral-partner-program",
+  "/turnaround-advisor-referral-program": "/vendor-referral-partner-program",
   "/account-receivable-financing-is-based-on": "/how-accounts-receivable-financing-works",
   "/account-receivable-purchase": "/how-accounts-receivable-financing-works",
   "/account-receivables-financing": "/how-accounts-receivable-financing-works",
