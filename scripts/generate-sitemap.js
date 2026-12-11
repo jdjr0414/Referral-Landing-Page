@@ -57,7 +57,19 @@ function getChangefreq(file) {
   return changefreqMap[file] ?? 'monthly';
 }
 
-const files = walk(path.join(__dirname, '..'));
+// Only list indexable, self-canonical pages (CFR-S001, 2026-12-11): skip any page whose
+// canonical points at another URL or that carries a robots noindex.
+function isIndexable(f) {
+  const html = fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
+  if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html)) return false;
+  const m = html.match(/<link[^>]+rel=["']canonical["'][^>]*href=["']([^"']+)/i);
+  if (!m) return true;
+  const clean = f === 'index.html' ? '' : f.replace(/\.html$/, '').replace(/\/index$/, '');
+  const self = clean ? `${BASE}/${clean}` : BASE + '/';
+  return m[1].replace(/\/$/, '') === self.replace(/\/$/, '');
+}
+
+const files = walk(path.join(__dirname, '..')).filter(isIndexable);
 const lastmod = '2026-03-11';
 
 const urls = files
