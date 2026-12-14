@@ -71,6 +71,16 @@ function isIndexable(f) {
 
 const files = walk(path.join(__dirname, '..')).filter(isIndexable);
 const lastmod = '2026-03-11';
+// Real content-change dates (CFR-S002). Add a page here only when its visible content changes.
+const LASTMOD_BY_FILE = {
+  'average-business-loan-referral-fee.html': '2026-12-13',
+  'business-loan-broker-earnings.html': '2026-12-13',
+  'business-loan-broker-network.html': '2026-12-13',
+  'commercial-lending-referral-fees.html': '2026-12-13',
+  'commercial-real-estate-financing-explained.html': '2026-12-13',
+  'cpa-referral-program.html': '2026-12-13',
+  'where-brokers-send-declined-deals.html': '2026-12-13',
+};
 
 const urls = files
   .sort((a, b) => {
@@ -88,7 +98,7 @@ const urls = files
     const changefreq = getChangefreq(f);
     return `  <url>
     <loc>${loc}</loc>
-    <lastmod>${lastmod}</lastmod>
+    <lastmod>${LASTMOD_BY_FILE[f] || lastmod}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
   </url>`;
