@@ -8,8 +8,20 @@
 //   2. strips the leaked /dist/ build-folder prefix
 //   3. applies exact-path 301 consolidation redirects (REDIRECTS map)
 //   4. otherwise serves the static asset unchanged (env.ASSETS handles html_handling)
+// and, first of all, answers POST /api/lead (form relay to the Axiant CRM).
 
 import { CANONICAL_HOST, REDIRECTS } from "./redirects.js";
+import { handleLead } from "./lead-handler.js";
+
+// /api/lead relays the referral form to the Axiant CRM (see ./lead-handler.js).
+// Secret: CRM_INTAKE_SHARED_KEY. Until it is set, /api/lead answers 503 and
+// Formspree keeps every submission.
+export const SITE = {
+  abbr: "CFR",
+  domain: "commercialfinancereferrals.com",
+  hosts: ["commercialfinancereferrals.com", "www.commercialfinancereferrals.com", "referral-landing-page.jdjr0414.workers.dev"],
+  formType: "contact",
+};
 
 function redirect(location, status = 301) {
   return new Response(null, { status, headers: { Location: location, "Cache-Control": "no-cache" } });
@@ -18,6 +30,10 @@ function redirect(location, status = 301) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    // 0. Lead relay, before any redirect: a 301 would drop a POST body.
+    if (url.pathname === "/api/lead") return handleLead(request, env, SITE);
+
     let changed = false;
 
     // 1. Canonical host: force https + non-www (preserves path + query).
