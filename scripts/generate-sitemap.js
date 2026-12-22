@@ -73,6 +73,9 @@ const files = walk(path.join(__dirname, '..')).filter(isIndexable);
 const lastmod = '2026-03-11';
 // Real content-change dates (CFR-S002). Add a page here only when its visible content changes.
 const LASTMOD_BY_FILE = {
+  // CFR-LEGAL1 new legal pages (Axiant Privacy Policy + Terms)
+  'privacy-policy.html': '2026-12-22',
+  'terms-and-conditions.html': '2026-12-22',
   'average-business-loan-referral-fee.html': '2026-12-13',
   'business-loan-broker-earnings.html': '2026-12-13',
   'business-loan-broker-network.html': '2026-12-13',
