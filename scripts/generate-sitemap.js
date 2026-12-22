@@ -116,6 +116,8 @@ const LASTMOD_BY_FILE = {
   'veterinary-practice-financing.html': '2026-12-15',
   'what-is-invoice-factoring.html': '2026-12-15',
   'working-capital-for-restaurants.html': '2026-12-15',
+  // CFR-NP001 new page
+  'business-loan-broker.html': '2026-12-22',
 };
 
 const urls = files
